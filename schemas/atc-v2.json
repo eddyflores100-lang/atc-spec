@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/security/atc/v2.json",
+  "title": "Agent Trust Credential (ATC) v2.0",
+  "description": "Open standard for trust credentials in agent commerce. W3C VC profile using did:key, Ed25519Signature2020, and deterministic trust_claims.",
+  "type": "object",
+  "required": [
+    "atc_version", "id", "type", "subject_type",
+    "issuer", "issuance_date", "expiration_date",
+    "credential_subject", "attestation", "trust_claims",
+    "credential_status", "proof"
+  ],
+  "properties": {
+    "atc_version": {
+      "type": "string",
+      "pattern": "^2\\.0\\.0-rfc-\\d+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "type": {
+      "type": "array",
+      "items": {"type": "string"},
+      "contains": {"const": "VerifiableCredential"}
+    },
+    "subject_type": {
+      "type": "string",
+      "enum": ["skill", "agent", "runtime"]
+    },
+    "issuer": {
+      "type": "object",
+      "required": ["did", "name"],
+      "properties": {
+        "did": {
+          "type": "string",
+          "pattern": "^did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+        },
+        "name": {"type": "string"},
+        "trust_engine_version": {"type": "string"},
+        "trust_registry_entry": {"type": "string", "format": "uri"}
+      }
+    },
+    "issuance_date": {"type": "string", "format": "date-time"},
+    "expiration_date": {"type": "string", "format": "date-time"},
+    "credential_subject": {
+      "type": "object",
+      "oneOf": [
+        {
+          "title": "subject_type: skill",
+          "properties": {
+            "skill_id": {"type": "string"},
+            "upstream_repo": {"type": "string", "format": "uri"},
+            "upstream_license": {"type": "string"}
+          },
+          "required": ["skill_id"]
+        },
+        {
+          "title": "subject_type: agent",
+          "properties": {
+            "agent_did": {"type": "string", "pattern": "^did:key:z[1-9A-HJ-NP-Za-km-z]+$"},
+            "agent_runtime": {"type": "string"},
+            "controller_did": {"type": "string", "pattern": "^did:key:z[1-9A-HJ-NP-Za-km-z]+$"},
+            "controller_org": {"type": "string"}
+          },
+          "required": ["agent_did", "agent_runtime"]
+        },
+        {
+          "title": "subject_type: runtime",
+          "properties": {
+            "runtime_name": {"type": "string"},
+            "runtime_version": {"type": "string"},
+            "vendor_did": {"type": "string", "pattern": "^did:key:z[1-9A-HJ-NP-Za-km-z]+$"},
+            "vendor_org": {"type": "string"},
+            "platform": {"type": "string"}
+          },
+          "required": ["runtime_name", "runtime_version", "vendor_did"]
+        }
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "repository_url": {"type": "string", "format": "uri"},
+        "commit_sha": {"type": "string", "pattern": "^[0-9a-fA-F]{40}$"},
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-fA-F]{64}$"
+        },
+        "package_manager": {
+          "type": "string",
+          "enum": ["npm", "pip", "cargo", "go", "maven", "gem", "composer", "other"]
+        },
+        "package_name": {"type": "string"},
+        "package_version": {"type": "string"}
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "required": ["trust_level", "risk"],
+      "properties": {
+        "score": {"type": "number", "minimum": 0, "maximum": 10},
+        "trust_level": {"type": "string", "enum": ["A", "B", "C", "D"]},
+        "risk": {"type": "string", "enum": ["LOW", "MEDIUM", "HIGH"]},
+        "engine_layers": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "trust_claims": {
+      "type": "object",
+      "required": [
+        "filesystem_write", "network_access", "prompt_injection_scan",
+        "runtime_observed", "human_review", "provenance_verified"
+      ],
+      "properties": {
+        "filesystem_write": {"type": "boolean"},
+        "network_access": {"type": "string", "enum": ["none", "restricted", "open"]},
+        "prompt_injection_scan": {"type": "string", "enum": ["passed", "failed", "skipped"]},
+        "runtime_observed": {"type": "boolean"},
+        "differential_execution_passed": {"type": "boolean"},
+        "human_review": {"type": "boolean"},
+        "provenance_verified": {"type": "boolean"},
+        "owasp_top_10": {
+          "type": "object",
+          "properties": {
+            "mcp01_tool_poisoning": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp02_excessive_permissions": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp03_data_exfiltration": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp04_prompt_injection": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp05_ssrf": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp06_command_injection": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp07_credential_leak": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp08_supply_chain": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp09_runtime_sandbox": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "mcp10_audit_logging": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]}
+          }
+        },
+        "anthropic_zta": {
+          "type": "object",
+          "properties": {
+            "identity_verification": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "least_privilege": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "continuous_verification": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "explicit_deny_default": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "assume_breach": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]},
+            "microsegmentation": {"type": "string", "enum": ["passed", "failed", "partial", "not_applicable"]}
+          }
+        },
+        "community_reviews": {"type": "integer", "minimum": 0},
+        "incident_count_30d": {"type": "integer", "minimum": 0}
+      }
+    },
+    "credential_status": {
+      "type": "object",
+      "required": ["method", "endpoint"],
+      "properties": {
+        "method": {"type": "string", "enum": ["OCSP", "CRL", "none"]},
+        "endpoint": {"type": "string", "format": "uri"},
+        "crl": {"type": "string", "format": "uri"},
+        "stapling_supported": {"type": "boolean"},
+        "stapling_cached_until": {"type": "string", "format": "date-time"},
+        "last_checked": {"type": "integer"}
+      }
+    },
+    "proof": {
+      "type": "object",
+      "required": ["type", "verification_method", "proof_purpose", "proof_bytes", "created"],
+      "properties": {
+        "type": {"type": "string", "const": "Ed25519Signature2020"},
+        "created": {"type": "string", "format": "date-time"},
+        "verification_method": {"type": "string"},
+        "proof_purpose": {"type": "string", "const": "assertionMethod"},
+        "proof_bytes": {
+          "type": "string",
+          "pattern": "^z[1-9A-HJ-NP-Za-km-z]+$"
+        },
+        "jcs_canonicalized": {"type": "boolean", "const": true}
+      }
+    }
+  }
+}
