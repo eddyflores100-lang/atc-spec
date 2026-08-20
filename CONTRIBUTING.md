@@ -1,47 +1,40 @@
 # Contributing to ATC v2.0
 
-Thank you for your interest. The standard is open, the code is MIT, and contributions are welcome from anyone.
+Thank you for your interest. The standard is published under the **AliceLabs Source-Available License v1.0 (AL-1.0)** — see [LICENSE-AL-1.0](./LICENSE-AL-1.0).
 
-## Two ways to contribute
+## What you can do under AL-1.0
 
-### 1. To the specification (RFC text)
+- ✅ Read, review, and audit the source code and specifications
+- ✅ Build and run the code for personal, non-commercial use
+- ✅ Modify the code for your own non-commercial use
+- ✅ Submit modifications, bug fixes, or extensions via pull request
+- ✅ Conduct security review and disclose findings responsibly
 
-The spec lives in `drafts/`. To propose changes:
+## What you cannot do without a commercial license
 
-1. **Open an issue** first to discuss the change. Tag it `comment` (general), `question`, or `change-request`. For major objections, tag `block` and justify.
-2. After discussion, open a PR with `[Draft 02]` in the title.
-3. Editors (Edison Flores, Alejandro Flores) review within 7 days.
-4. If consensus is reached, the PR is merged into `drafts/RFC-ATC-v2-Draft-02.md`.
+- ❌ Use the code or specs in a commercial product, service, or platform
+- ❌ Redistribute, sublicense, or relicense the work to third parties
+- ❌ Maintain a public fork (private forks for PR contribution are allowed)
+- ❌ Use the names "AliceLabs", "MarketNow", "ATC", "UTA", "UTS" as trademarks
 
-### 2. To the reference code (SDK, schema, examples)
+For commercial licensing: `legal@alicelabs.site`
 
-The reference implementation lives in `implementations/`. To contribute:
+## How to contribute
 
-1. **Fork the repo.**
-2. **Create a branch:** `git checkout -b feat/my-feature` or `fix/my-bugfix`.
-3. **Write code + tests.** We require tests for any non-trivial change.
-4. **Run tests locally:** `pytest` (Python) or `npm test` (TypeScript).
-5. **Open a PR** with a clear description.
-
-## What we're looking for (Aug-Nov 2026)
-
-- **SDK implementations in other languages:** Go, Rust, Java, Ruby — port the verifier
-- **Test vectors:** more example ATCs (valid, expired, revoked, tampered) to harden verifiers
-- **Bug reports:** anything from a typo to a logic error
-- **Adoption stories:** if you integrated ATC into your runtime, tell us
-- **Translations:** of the RFC into Spanish, Portuguese, Chinese, French
-
-## Code of conduct
-
-Be respectful. Be technical. No personal attacks, no marketing pitches.
-
-## License
-
-By contributing, you agree that your contributions are licensed under the MIT license (for code) or CC-BY-4.0 (for spec text).
+1. **Open an issue** first to discuss the change. Tag it `comment`, `question`, or `change-request`.
+2. Fork the repo (private fork for PR contribution only).
+3. Create a branch: `feat/my-feature` or `fix/my-bugfix`.
+4. Write code + tests.
+5. Open a PR. Editors review within 7 days.
+6. If accepted, you assign all right, title, and interest in the contribution to AliceLabs LLC.
 
 ## Editors
 
-- **Edison Flores** — AliceLabs LLC (co-creator, lead engineer, architecture, crypto)
-- **Alejandro Flores** — AliceLabs LLC (co-creator, SDK & DX engineer, multi-language ports)
+- **Edison Flores** — AliceLabs LLC (co-creator, lead engineer)
+- **Alejandro Flores** — AliceLabs LLC (co-creator, SDK & DX engineer)
 
 Contact: `legal@alicelabs.site`
+
+## License of contributions
+
+By contributing, you agree that your contributions will be licensed under AL-1.0 (or any other license AliceLabs LLC chooses at its sole discretion).

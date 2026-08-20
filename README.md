@@ -3,7 +3,7 @@
 **The open cryptographic credential that lets any AI agent verify any other agent, skill, or runtime — in under 50 milliseconds, fully offline, with no vendor dependency.**
 
 Built by **Edison Flores** & **Alejandro Flores** at **AliceLabs LLC** (Wyoming, USA).
-Licensed under **MIT** (code) + **CC-BY-4.0** (spec text).
+Licensed under **AliceLabs Source-Available License v1.0 (AL-1.0)** — proprietary. Source is available for review and non-commercial use. Commercial use requires a separate commercial license. See [LICENSE-AL-1.0](./LICENSE-AL-1.0).
 Contact: `legal@alicelabs.site`
 
 ---
